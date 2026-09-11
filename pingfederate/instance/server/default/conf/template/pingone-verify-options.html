@@ -58,7 +58,7 @@ is not recommended as it may interfere with expected server behavior.
                                 $languagePackMessages.getMessage($messageKeyPrefix, "header")
                             </h1>
                             
-                            <h4 id="description" class="heading heading--4 text-block" style="margin:27px;margin-top:0;" data-id="heading">
+                            <h4 id="description" class="heading heading--4 text-block" style="margin-bottom:27px;" data-id="heading">
                                 $languagePackMessages.getMessage($messageKeyPrefix, "description")
                             </h4>
 
@@ -66,46 +66,95 @@ is not recommended as it may interfere with expected server behavior.
                                 <span class="feedback__icon pingicon-error-triangle"></span>
                                 <div id="errorMessage" style="width: auto" class="feedback__message">$errorMessage</div>
                             </div>
-                            
-                            <div id="options" class="heading heading--4" style="margin-left:10px;" data-id="heading">
-                                #if ($phones.size() > 0)
-                                <div class="stack stack--small" data-id="textblock">
-                                    <input type="radio" id="mobileRadio" name="radioGroup" value="mobileRadio" onclick="radioSelected()">
-                                    <label for="mobileRadio" style="width:50px">$languagePackMessages.getMessage($messageKeyPrefix, "phone.title")</label>
-                                    <select name="mobiles" id="mobiles" style="width:180px;">
-                                        #foreach ($mobile in $phones)
-                                        <option value=$mobile.get(0)>$mobile.get(1)</option>
-                                        #end
-                                    </select>
-                                </div>
-                                #end
 
-                                #if ($emails.size() > 0)
-                                <div class="stack stack--small" data-id="textblock">
-                                    <input type="radio" id="emailRadio" name="radioGroup" value="emailRadio" onclick="radioSelected()">
-                                    <label for="emailRadio" style="width:50px">$languagePackMessages.getMessage($messageKeyPrefix, "email.title")</label>
-                                    <select name="emails" id="emails" style="width:180px;">
+                            <div data-id="tile-selector">
+                                <div class="tile-selector tile-selector--stacked">
+
+                                     <div id="qrbtn" class="tile-button--side-icon tile-button tile-button--stacked-small" data-method="qr" onclick="selectMethod(event)" role="button" tabindex="0">
+                                        <div class="tile-button__icon-container">
+                                            <svg viewBox="0 0 16 16" role="presentation" style="width: 25px; height: 25px;">
+                                                <path d="M2 2h2v2H2z M6 0v6H0V0zM5 1H1v4h4zM4 12H2v2h2z M6 10v6H0v-6zm-5 1v4h4v-4zm11-9h2v2h-2z M10 0v6h6V0zm5 1v4h-4V1zM8 1V0h1v2H8v2H7V1zm0 5V4h1v2zM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8zm0 0v1H2V8H1v1H0V7h3v1zm10 1h-1V7h1zm-1 0h-1v2h2v-1h-1zm-4 0h2v1h-1v1h-1zm2 3v-1h-1v1h-1v1H9v1h3v-2zm0 0h3v1h-2v1h-1zm-4-1v1h1v-2H7v1z M7 12h1v3h4v1H7zm9 2v2h-3v-1h2v-1z"
+                                                    style="fill: rgb(61, 69, 77);"/>
+                                            </svg>
+                                        </div>
+                                        <div class="tile-button__content-container">
+                                            <div class="flex-row flex-row--align-stretch flex-row--justify-start flex-row--flex-direction-column flex-row--column-spacing-sm" data-id="flex-row-qr">
+                                                <div class="tile-button__title">$languagePackMessages.getMessage($messageKeyPrefix, "qr.title")</div>
+                                                <div class="tile-button__content">
+                                                   $languagePackMessages.getMessage($messageKeyPrefix, "qr.description")
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="or" class="flex-row flex-row--align-stretch flex-row--justify-start flex-row--flex-direction-column flex-row--column-spacing-sm">
+                                        <div class="heading--4 text-block">OR</div>
+                                    </div>
+
+                                    #if ($emails.size() > 0)
+                                    <div class="tile-button--side-icon tile-button tile-button--stacked-small" data-method="email" onclick="selectMethod(event)" role="button" tabindex="0">
+                                        <div class="tile-button__icon-container">
+                                            <svg viewBox="0 0 24 24" role="presentation" style="width: 32px; height: 32px;">
+                                                <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z"
+                                                    style="fill: rgb(61, 69, 77);" />
+                                            </svg>
+                                        </div>
+                                        <div class="tile-button__content-container">
+                                            <div class="flex-row flex-row--align-stretch flex-row--justify-start flex-row--flex-direction-column flex-row--column-spacing-sm" data-id="flex-row-email">
+                                                <div class="tile-button__title">$languagePackMessages.getMessage($messageKeyPrefix, "email.title")</div>
+                                                <div class="tile-button__content">
+                                                   $languagePackMessages.getMessage($messageKeyPrefix, "email.description")
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="emailOptions" style="justify-content: center; margin: 15px; display: none;">
+                                        <p>$languagePackMessages.getMessage($messageKeyPrefix, "email.label")</p>
                                         #foreach ($email in $emails)
-                                        <option value=$email.get(0)>$email.get(1)</option>
+                                        <div>
+                                            <input type="radio" name="email" value=$email.get(0) id=$email.get(0)>
+                                            <label for=$emails.get(0)>$email.get(1)</label>
+                                        </div>
                                         #end
-                                    </select>
+                                    </div>
+                                    #end
+
+                                    #if ($phones.size() > 0)
+                                    <div class="tile-button--side-icon tile-button tile-button--stacked-small" data-method="phone" onclick="selectMethod(event)" role="button" tabindex="0">
+                                        <div class="tile-button__icon-container">
+                                            <svg viewBox="0 0 24 24" role="presentation" style="width: 32px; height: 32px;">
+                                                <path d="M20,2A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H6L2,22V4C2,2.89 2.9,2 4,2H20M4,4V17.17L5.17,16H20V4H4M6,7H18V9H6V7M6,11H15V13H6V11Z"
+                                                    style="fill: rgb(61, 69, 77);" />
+                                            </svg>
+                                        </div>
+                                        <div class="tile-button__content-container">
+                                            <div class="flex-row flex-row--align-stretch flex-row--justify-start flex-row--flex-direction-column flex-row--column-spacing-sm" data-id="flex-row-phone">
+                                                <div class="tile-button__title">$languagePackMessages.getMessage($messageKeyPrefix, "phone.title")</div>
+                                                <div class="tile-button__content">
+                                                   $languagePackMessages.getMessage($messageKeyPrefix, "phone.description")
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="phoneOptions" style="justify-content: center; margin: 15px; display: none;">
+                                        <p>$languagePackMessages.getMessage($messageKeyPrefix, "phone.label")</p>
+                                        #foreach ($mobile in $phones)
+                                        <div>
+                                            <input type="radio" name="phone" value=$mobile.get(0) id=$mobile.get(0)>
+                                            <label for=$mobile.get(0)>$mobile.get(1)</label>
+                                        </div>
+                                        #end
+                                    </div>
+                                    #end
                                 </div>
-                                #end
                             </div>
 
-                            <h4 id="note" class="heading heading--4 text-page-subtitle text-block" style="margin-left:27px;margin-right:40px;" data-id="heading">
-                                <i>$languagePackMessages.getMessage($messageKeyPrefix, "note")</i>
-                            </h4>
-
-                            <table style="width:100%;padding:25px;padding-bottom:0">
+                            <table style="width:100%;padding-top:15px;">
                                 <tr>
                                     <td>
-                                        <button id="qrbtn" class="button button--tertiary button--primary" data-id="button" type="button" style="font-size:15px;width:100px;" onclick="optionsAuthentication()">
-                                            $languagePackMessages.getMessage($messageKeyPrefix, "qr.button.title")
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <button id="nextbtn" class="button button--tertiary button--primary" data-id="button" type="button" style="font-size:15px;width:100px;" onclick="optionsAuthentication()" disabled>
+                                        <button id="nextbtn" class="button button--primary" data-id="button" type="button" style="font-size:15px;width:100%;" onclick="optionsAuthentication()" disabled>
                                             $languagePackMessages.getMessage($messageKeyPrefix, "next.button.title")
                                         </button>
                                     </td>
@@ -160,28 +209,43 @@ is not recommended as it may interfere with expected server behavior.
         document.forms[0]['$optionsAuthentication'].value = 'true';
         
         document.getElementById("verificationData").style.pointerEvents = "none";
-        var qrOnly = event.target.id === "qrbtn";
-        if (qrOnly === true) {
-            console.log("skip notification, show qr code only");
-        } else {
-            var radio = document.querySelector('input[name="radioGroup"]:checked').value;
-            if (radio === "emailRadio") {
-                var select = document.getElementById("emails");
-                var val = select.options[select.selectedIndex].value;
-                document.forms[0]['$email'].value = val;
-                console.log("selected email: "+val);
-            } else if (radio === "mobileRadio") {
-                var select = document.getElementById("mobiles");
-                var val = select.options[select.selectedIndex].value;
-                document.forms[0]['$phone'].value = val;
-                console.log("selected phone: "+val);
-            }
+
+        const emailNotification = document.getElementById("emailOptions")?.style.display === "block";
+        const phoneNotification = document.getElementById("phoneOptions")?.style.display === "block";
+        if (emailNotification) {
+            const val = document.querySelector('input[name="email"]:checked').value;
+            document.forms[0]['$email'].value = val;
+        } else if (phoneNotification) {
+            const val = document.querySelector('input[name="phone"]:checked').value;
+            document.forms[0]['$phone'].value = val;
         }
         document.forms[0].submit();
     }
-    
-    function radioSelected() {
+
+    function selectMethod(event) {
         document.getElementById("nextbtn").disabled = false;
+
+        event.preventDefault();
+        const source = event.currentTarget;
+        if (source) {
+          const method = source.dataset.method;
+        
+          const emailOptions = document.getElementById("emailOptions");
+          const phoneOptions = document.getElementById("phoneOptions");
+          if (emailOptions) {
+            emailOptions.style.display = "none";
+          }
+          if (phoneOptions) {
+            phoneOptions.style.display = "none";
+          }
+          if (method === 'email') {
+            emailOptions.style.display = "block";
+          } else if (method === 'phone') {
+            phoneOptions.style.display = "block";
+          }
+        } else {
+          console.log("ERROR - Unable to dispatch notification method selection as the target was null");
+        }
     }
     
     function submit(inputName)
@@ -199,25 +263,44 @@ is not recommended as it may interfere with expected server behavior.
 
     function checkError()
     {
-        console.log("force policy: "+$forcePolicy);
         if ($forcePolicy) {
             document.getElementById("description").innerHTML = '$languagePackMessages.getMessage($messageKeyPrefix, "force.description")';
+
+            // Remove QR code option if adapter is configured to force email or phone link
             document.getElementById("qrbtn").style.display = "none";
-            
-            var radios = document.getElementsByName("radioGroup");
-            for (var i = 0; i < radios.length; i++) {
-                radios[i].checked = true;
-            }
-            document.getElementById("nextbtn").disabled = false;
+            document.getElementById("or").style.display = "none";
         }
         if ("$errorMessage") {
             document.getElementById("errorBlock").style.display = "flex";
-            document.getElementById("nextbtn").disabled = true;
         }
     }
-    
+
+    function addSelectorStyle() {
+        const tiles = document.querySelectorAll('.tile-button');
+        tiles.forEach(tile => {
+            tile.addEventListener('click', function() {
+                tiles.forEach(otherTile => {
+                    if (otherTile !== tile && otherTile.classList.contains('tile-button--selected')) {
+                        otherTile.classList.remove('tile-button--selected');
+                    }
+                });
+                tile.classList.toggle('tile-button--selected');
+            });
+        });
+
+        const emails = document.getElementsByName("email");
+        const phones = document.getElementsByName("phone");
+        if (emails?.length > 0) {
+            emails[0].checked = true;
+        }
+        if (phones?.length > 0) {
+            phones[0].checked = true;
+        }
+    }
+
     onload = function() {
         checkError();
+        addSelectorStyle();
     };
 </script>
 </body>

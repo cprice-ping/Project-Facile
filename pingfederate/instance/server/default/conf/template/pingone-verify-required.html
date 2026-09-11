@@ -52,6 +52,31 @@ is not recommended as it may interfere with expected server behavior.
                     <div class="org-logo"><img class="org-logo__image"
                                                src="assets/images/ping-logo.svg"
                                                alt="Company Logo"/></div>
+
+                    <div id="linkSent" class="icon-feedback icon-feedback--timeout icon-feedback--success" style="display: none;">
+                        <span class="icon-feedback__icon pingicon-ghost-success"></span>
+
+                        <p id="linkSentSubject" class="heading">
+                            $languagePackMessages.getMessage($messageKeyPrefix, $notificationMethod+".sent.title")
+                        </p>
+                        <p id="linkSentMessage" class="heading heading--4 text-block" style="margin: 15px;">
+                            $languagePackMessages.getMessage($messageKeyPrefix, $notificationMethod+".sent.description")
+                        </p>
+                        <table style="width:100%;padding-top:15px;padding-bottom:15px;">
+                            <tr>
+                                <td>
+                                    <button id="qrbtn" class="button button--primary" data-id="button" type="button" style="font-size:15px;width:100%;" onclick="displayQR()">
+                                        $languagePackMessages.getMessage($messageKeyPrefix, "qr.button.title")
+                                    </button>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="text-block">
+                            <a tabindex="0" data-id="content-link" target="_self" class="anchor" style="font-weight:400;" onclick="retry()">
+                                $languagePackMessages.getMessage($messageKeyPrefix, "cancel.button.title")</a>
+                        </div>
+                    </div>
+
                     <div id="verificationData" class="stack stack--large" style="margin-left:27px;margin-right:27px;" data-id="stack">
                         <div class="stack stack--small">
                             <h1 id="header" class="heading" data-id="heading">
@@ -179,16 +204,24 @@ is not recommended as it may interfere with expected server behavior.
 
                             if (response.in_progress === true)
                             {
+                                document.getElementById("linkSent").style.display = "none";
                                 document.getElementById("verificationData").style.display = "none";
                                 document.getElementById("spinner").style.display = "block";
                             }
+                            else if (response.same_device == true)
+                            {
+                                document.body.hidden = true;
+                                // new transaction on failed retry keeps auto-redirect on same device
+                                window.open(`${response.web_verification_url}&skipIntro=1&dt=1`, '_self');
+                            }
                             else
                             {
-                                document.getElementById("verificationData").style.display = "block";
                                 document.getElementById("spinner").style.display = "none";
 
                                 if (response.error_message !== undefined)
                                 {
+                                    // failed retry message is shown on qr screen
+                                    displayQR();
                                     document.getElementById("header").innerHTML = "$languagePackMessages.getMessage($messageKeyPrefix, 'error.header')";
                                     document.getElementById("description").innerHTML = "$languagePackMessages.getMessage($messageKeyPrefix, 'error.description')";
 
@@ -209,12 +242,6 @@ is not recommended as it may interfere with expected server behavior.
 
                                 document.getElementById("qrCode").src = response.qr_code || "";
                                 document.getElementById("verificationCode").innerHTML = response.verification_code || "";
-
-                                if (response.new_tab === true)
-                                {
-                                    console.log("polling opens newtab: "+response.web_verification_url);
-                                    window.open(response.web_verification_url, '_blank');
-                                }
                             }
 
                             doPoll(resumePath);
@@ -223,18 +250,38 @@ is not recommended as it may interfere with expected server behavior.
                }, POLLING_DELAY);
         }
     }
-    
-    function checkNewTab() {
-        console.log("newtab: $newTab");
-        if ("$newTab") {
-            window.open("$webVerificationUrl", '_blank');
+
+    function displayQR() {
+        document.getElementById("linkSent").style.display = "none";
+        document.getElementById("verificationData").style.display = "block";
+    }
+
+    function checkNotificationMethod() {
+        if ("$notificationMethod") {
+            // weblink was sent successfully, show notification sent screen instead of qrcode
+            document.getElementById("linkSent").style.display = "block";
+            document.getElementById("verificationData").style.display = "none";
+        }
+    }
+
+    function checkSameDevice() {
+        if (['PARTIAL', 'IN_PROGRESS'].includes("$transactionStatus")) {
+            // display spinner if transaction is in progress when redirecting back to PF
+            document.getElementById("verificationData").style.display = "none";
+            document.getElementById("spinner").style.display = "block";
+        } else if ("$sameDevice") {
+            // avoid splash qr screen before redirected to webverify
+            document.body.hidden = true;
+            // open weblink in current tab on same device, with autoRedirectToPF & skipIntroScreen
+            window.open(`${webVerificationUrl}&skipIntro=1&dt=1`, '_self');
         }
     }
 
     onload = function() {
-        checkNewTab();
+        checkNotificationMethod();
         setTimeout(doPoll, POLLING_DELAY, '$resumePath');
     };
+    checkSameDevice();
 </script>
 </body>
 </html>
