@@ -64,7 +64,8 @@ rm -f /opt/out/instance/server/default/deploy/pf-pingone-mfa-adapter-3.3.jar
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-pcv-3.1.1.jar
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-quickconnection-3.1.1.jar
 
-# Post 13.2 release
+# Post 13.2 release: remove only older bundled versions superseded by the
+# newer integration kits shipped in this profile.
 rm -f /opt/out/instance/server/default/deploy/pf-magic-link-adapter-1.0.jar
 rm -f /opt/out/instance/server/default/deploy/pf-one-time-passcode-adapter-1.0.2.jar
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-credentials-adapter-1.0.jar
