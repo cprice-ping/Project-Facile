@@ -64,6 +64,15 @@ rm -f /opt/out/instance/server/default/deploy/pf-pingone-mfa-adapter-3.3.jar
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-pcv-3.1.1.jar
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-quickconnection-3.1.1.jar
 
+# Post 13.2 release
+rm -f /opt/out/instance/server/default/deploy/pf-magic-link-adapter-1.0.jar
+rm -f /opt/out/instance/server/default/deploy/pf-one-time-passcode-adapter-1.0.2.jar
+rm -f /opt/out/instance/server/default/deploy/pf-pingone-credentials-adapter-1.0.jar
+rm -f /opt/out/instance/server/default/deploy/pf-pingone-mfa-adapter-4.0.jar
+rm -f /opt/out/instance/server/default/deploy/pf-pingone-verify-adapter-2.3.5.jar
+rm -f /opt/out/instance/server/default/deploy/twilio-programmable-api-notification-plugin-1.0.jar
+rm -f /opt/out/instance/server/default/deploy/twilio-verify-api-notification-plugin-1.0.jar
+
 # Superseded IK jars (profile ships newer versions)
 rm -f /opt/out/instance/server/default/deploy/pf-pingone-verify-adapter-2.3.4.jar
 rm -f /opt/out/instance/server/default/lib/pf-authn-api-sdk-1.0.0.80.jar
